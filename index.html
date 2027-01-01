@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="volt.svg"><title>Alex Xu — Electrical Engineering & Robotics</title>
-<link rel="stylesheet" href="minimal.css?v=volt"><script defer src="interactions.js?v=volt"></script>
+<link rel="stylesheet" href="minimal.css?v=hall-meter"><script defer src="interactions.js?v=volt"></script>
 <header><nav><strong><a href="#"><img class="mascot" src="volt.svg" alt="">Alex Xu</a></strong><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#about">About</a><a href="https://github.com/alex-xu66">GitHub</a></nav></header>
 <main><canvas id="field" aria-hidden="true"></canvas><div class="wrap"><div><small>Electrical Engineering / University of Maryland</small><h1>Alex Xu<i>.</i></h1><p>I build robots, design circuit boards and write the firmware that connects them.</p><a class="btn" href="#projects">Explore projects</a></div>
 <figure><svg viewBox="0 0 710 430" role="img" aria-label="Interactive concept drawing of a compact mechanical keyboard">
@@ -9,7 +9,9 @@
 <figcaption><a href="#keyboard">HallEffect60</a> / Interactive concept · Try a key</figcaption></figure></div></main>
 <section id="projects"><h2>Selected projects</h2>
 <div class="jump"><a href="#keyboard">HallEffect60</a><a href="#baja">Brake light PCB</a><a href="#takeoff">Power take-off</a><a href="#wrist">Differential claw</a></div><article id="keyboard"><div><small>December 2026 · PCB layout in progress</small><h3>HallEffect60</h3>
-<p>A 60% keyboard that senses how far each key travels using a magnet and a Hall effect sensor. Each key also has its own RGB LED.</p><ul class="skills" aria-label="Skills"><li>KiCad</li><li>Schematic capture</li><li>Hall sensors</li><li>BOM documentation</li></ul>
+<p>A 60% keyboard with per-key RGB lighting and magnetic switches. Move the slider to see how bringing the magnet closer changes the sensor voltage.</p>
+<p>A typical mechanical switch reports only open or closed. A Hall sensor tracks how far you press, so firmware can let you choose a light touch for gaming or a deeper press to avoid accidental keystrokes while typing.</p>
+<ul class="skills" aria-label="Skills"><li>KiCad</li><li>Schematic capture</li><li>Hall sensors</li><li>BOM documentation</li></ul>
 <div class="links"><a href="HallEffect60.pdf">View schematic</a><a download href="HallEffect60-BOM.csv">Download BOM (CSV)</a><a href="https://github.com/alex-xu66/hall-effect-60-keyboard">Project on GitHub</a></div>
 <details><summary>How the circuit works</summary><p>As a key moves, the magnetic field at its DRV5055 sensor changes. The sensor converts that change into a voltage. Nine analog multiplexers let the AT32F405 controller read 68 sensors through a smaller set of shared inputs.</p></details>
 <details><summary>Design credit and my contribution</summary><p>I adapted <a href="https://github.com/peppapighs/HE60/tree/main">peppapighs’ HE60</a> in KiCad, numbered the schematic sections and documented the 469 components in the bill of materials. The original team designed the circuit. The annotations preserve its electrical connections.</p></details></div><figure class="sensor">
@@ -21,7 +23,12 @@
 <path d="M232 216 257 237H276" fill="none" stroke="#81868f"/><text x="286" y="243">PCB</text>
 </svg>
 <label>Key travel <input type="range" min="0" max="100" value="20" id="travel"><output for="travel">20%</output></label>
-<figcaption>Move the slider to press the switch · Concept</figcaption></figure></article>
+<div class="hall-meter">
+<div>Sensor output <output id="hall-volts" for="travel" aria-label="Simulated sensor voltage"></output></div>
+<div class="hall-track" aria-hidden="true"><span></span></div>
+<div class="hall-scale"><span>0 V</span><span>3.3 V</span></div>
+</div>
+<figcaption>Simulated voltage · Actual readings depend on magnet strength, polarity and spacing.</figcaption></figure></article>
 <article id="baja"><div><small>Terps Racing · Baja SAE · Fall 2026</small><h3>Brake light PCB</h3>
 <p>I designed this board to replace spliced wiring in our Baja car. The battery and brake light plug into opposite sides, with a four-pin connector for the brake switches along the top.</p><ul class="skills" aria-label="Skills"><li>PCB design</li><li>Schematic capture</li><li>KiCad</li><li>Trace routing</li></ul>
 <p class="spec">96.5 × 65.5 mm &nbsp; · &nbsp; 3 M4 mounting holes</p>
@@ -74,6 +81,11 @@ for(const button of document.querySelectorAll('[data-net]'))button.onclick=()=>{
 </script><script>
 const travel=document.querySelector('#travel')
 function setTravel(){
+ // Illustrative response for a magnet approaching the sensor, not calibrated data.
+ const depth=Number(travel.value)/100
+ const volts=1.65+1.35*depth*(0.3+0.7*depth)
+ document.querySelector('#hall-volts').textContent=volts.toFixed(2)+' V'
+ document.querySelector('.hall-track span').style.transform='scaleX('+volts/3.3+')'
  document.querySelector('#stem').setAttribute('transform','translate(0 '+travel.value*.51+')')
  travel.nextElementSibling.textContent=travel.value+'%'
 }
