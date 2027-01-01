@@ -10,7 +10,7 @@
 <section id="projects"><h2>Selected projects</h2>
 <div class="jump"><a href="#keyboard">HallEffect60</a><a href="#baja">Brake light PCB</a><a href="#takeoff">Power take-off</a><a href="#wrist">Differential claw</a></div><article id="keyboard"><div><small>December 2026 · PCB layout in progress</small><h3>HallEffect60</h3>
 <p>A 60% keyboard that senses how far each key travels using a magnet and a Hall effect sensor. Each key also has its own RGB LED.</p><ul class="skills" aria-label="Skills"><li>KiCad</li><li>Schematic capture</li><li>Hall sensors</li><li>BOM documentation</li></ul>
-<div class="links"><a href="HallEffect60.pdf">View schematic</a><a download href="HallEffect60-BOM.csv">Download BOM (CSV)</a><a href="https://github.com/alex-xu66/alex-xu66.github.io/tree/main/HallEffect60">Design notes on GitHub</a></div>
+<div class="links"><a href="HallEffect60.pdf">View schematic</a><a download href="HallEffect60-BOM.csv">Download BOM (CSV)</a><a href="https://github.com/alex-xu66/hall-effect-60-keyboard">Project on GitHub</a></div>
 <details><summary>How the circuit works</summary><p>As a key moves, the magnetic field at its DRV5055 sensor changes. The sensor converts that change into a voltage. Nine analog multiplexers let the AT32F405 controller read 68 sensors through a smaller set of shared inputs.</p></details>
 <details><summary>Design credit and my contribution</summary><p>I adapted <a href="https://github.com/peppapighs/HE60/tree/main">peppapighs’ HE60</a> in KiCad, numbered the schematic sections and documented the 469 components in the bill of materials. The original team designed the circuit. The annotations preserve its electrical connections.</p></details></div><figure class="sensor">
 <svg viewBox="0 0 490 265" role="img" aria-label="Illustration of a switch magnet moving toward a Hall sensor">
@@ -79,6 +79,7 @@ function setTravel(){
 }
 travel.addEventListener('input',setTravel);setTravel()
 </script></html>
+
 
 
 

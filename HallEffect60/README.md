@@ -12,4 +12,5 @@ A magnet travels with each switch stem. Its movement changes the magnetic field 
 
 I adapted [peppapighs’ HE60](https://github.com/peppapighs/HE60) in KiCad, organized the schematic into numbered sections and documented the 469-component bill of materials. The original HE60 designers created the underlying circuit. My schematic annotations preserve the electrical connections.
 
-This page shares the schematic and parts list for design review. The editable project remains private.
+This page shares the schematic and parts list for design review. [Open the original HallEffect60 repository](https://github.com/alex-xu66/hall-effect-60-keyboard) for the editable KiCad project and libraries.
+
