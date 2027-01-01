@@ -49,7 +49,7 @@
    if(!active)return
    const r=active.getBoundingClientRect(),u=x-r.left,v=y-r.top
    active.style.setProperty('--mx',u+'px');active.style.setProperty('--my',v+'px')
-   if(!active.matches('#baja figure,article:last-child figure')){
+   if(!active.matches('#baja figure,main figure,.sensor')){
     active.style.setProperty('--rx',(0.5-v/r.height)*8+'deg')
     active.style.setProperty('--ry',(u/r.width-0.5)*10+'deg')
    }
@@ -60,3 +60,4 @@
  enabled.addEventListener('change',reset)
  document.addEventListener('click',()=>{if(document.querySelector('dialog[open]'))reset()})
 })()
+
