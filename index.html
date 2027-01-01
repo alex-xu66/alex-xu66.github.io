@@ -14,6 +14,11 @@ dialog{width:min(96vw,1000px);padding:clamp(14px,2vw,26px)}dialog h3{margin:8px 
 #baja small{color:#116244}.spec{font-size:1rem;font-weight:600}
 #baja svg{display:block;width:100%;filter:drop-shadow(0 12px 10px #0c372c40)}
 #baja figcaption{margin:8px 0 0;text-transform:none;letter-spacing:normal;font:inherit}
+.routes{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.routes button{padding:9px 13px;color:#164234;background:#ffffffa8;font-size:.9rem}
+.routes button[aria-pressed=true],.routes button:hover{background:#123e31;color:white}
+#baja output{text-align:center;width:100%;font-size:.95rem;color:#123e31;min-height:2.4em}
+[data-route]{transition:opacity .18s}
 @media(hover:hover) and (pointer:fine) and (forced-colors:none){
 html,body,dialog{cursor:url('probe.svg') 3 3,auto}
 a,button,summary,.key,.key *,input[type=range],.btn{cursor:url('probe-active.svg') 3 3,pointer}
@@ -26,8 +31,21 @@ canvas{cursor:grab}canvas:active{cursor:grabbing}
 <section id="projects"><h2>Selected projects</h2>
 <article><div><small>FTC · INTO THE DEEP · 2024–25</small><h3>Differential claw</h3><p>As CAD lead for FTC Team Cryptic 20123, I designed a claw with a differential wrist. The two motors work together to change the angle and rotation of the gripper.</p><a class="btn" href="#claw" onclick="if(document.querySelector('#claw img'))document.querySelector('#claw button').click()">Full assembly</a> <button data-motion="claw">Play wrist motion</button></div><div><img loading="lazy" src="detail.png" alt="Close view of the bevel gears inside the claw wrist" style="display:block;width:100%;filter:drop-shadow(0 16px 12px #134c6736)"></div></article>
 <article><div><small>FTC · Summer preseason · Onshape</small><h3>Power take-off</h3><p>Before the season started, I designed a power take-off (PTO) mechanism to redirect drivetrain power to another mechanism on the robot.</p><details><summary>Designing with master sketches</summary><p>I used master sketches in Onshape to define shared dimensions and part locations. When the layout changed, I could update the reference sketch and keep related parts aligned. I also taught this workflow to my teammates.</p></details><button data-motion="pto">Play selector motion</button></div><figure id="pto"><img loading="lazy" src="pto.png" alt="Drivetrain assembly containing the power take-off"><figcaption><span>Drivetrain assembly</span><button class="start">View in 3D</button></figcaption></figure></article>
-<article id="baja"><div><small>Terps Racing · Baja SAE · Fall 2026</small><h3>Brake light PCB</h3><p>I designed a circuit board to replace unreliable splices in our Baja car’s brake light wiring. My goal was to make installation simpler and give the team fewer connections to troubleshoot.</p></div>
-<figure><svg viewBox="0 0 540 230" role="img" aria-label="Illustration of an illuminated brake light"><defs><linearGradient id="shell" x2="0" y2="1"><stop stop-color="#424451"/><stop offset="1" stop-color="#17181f"/></linearGradient><pattern id="leds" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="12" fill="#ff4127"/><circle cx="15" cy="15" r="8" fill="#ffae71"/><circle cx="15" cy="15" r="4" fill="#fff2d1"/></pattern></defs><rect x="16" y="42" width="508" height="156" rx="50" fill="#232333"/><rect x="16" y="32" width="508" height="156" rx="50" fill="url(#shell)"/><rect x="46" y="47" width="448" height="126" rx="38" fill="#850028" stroke="#ff727b" stroke-width="4"/><rect x="60" y="60" width="420" height="90" rx="25" fill="url(#leds)"/><path d="M82 54H458" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></svg><figcaption>Brake light · Concept illustration</figcaption></figure></article><article><div><small>Electronics · KiCad · Layout in progress</small><h3>HallEffect60</h3>
+<article id="baja"><div><small>Terps Racing · Baja SAE · Fall 2026</small><h3>Brake light PCB</h3>
+<p>I designed this board to replace spliced wiring in our Baja car. The battery and brake light plug into opposite sides, with a four-pin connector for the brake switches along the top.</p>
+<p class="spec">96.5 × 65.5 mm &nbsp; · &nbsp; 3 M4 mounting holes</p>
+<a class="btn" href="baja-schematic.pdf" target="_blank" rel="noopener">View schematic</a><details><summary>J2 and J3 labels differ in the schematic</summary><p>This view follows the PCB silkscreen. The schematic swaps the battery and light labels for J2 and J3.</p></details></div>
+<figure>
+<svg viewBox="93 72 102.5 71.5" role="img" aria-label="KiCad top view of the Baja brake light board with selectable copper paths">
+<image href="baja-render.png" x="76.94" y="60.67" width="134.62" height="94.1"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".65">
+<path data-route="light" stroke="#ff80bc" d="M106.562 116.2916H108.2416L141.9542 82.579H147.7962"/>
+<path data-route="power" stroke="#ffae59" d="M141.9542 88.421H147.7962L175.1668 115.7916H182.062"/>
+<path data-route="ground" stroke="#62eaff" d="M106.562 122.1336L107.062 121.6336H182.062"/>
+</g></svg>
+<figcaption><div class="routes" role="group" aria-label="Highlight a PCB connection"><button aria-pressed="true" data-net="all">All traces</button><button aria-pressed="false" data-net="power">Power</button><button aria-pressed="false" data-net="light">Light</button><button aria-pressed="false" data-net="ground">Ground</button></div>
+<output aria-live="polite">Select a trace to see which pins it connects.</output></figcaption></figure></article>
+<article><div><small>Electronics · KiCad · Layout in progress</small><h3>HallEffect60</h3>
 <p>A 60% keyboard that senses how far each key travels using a magnet and a Hall effect sensor. Each key also has its own RGB LED.</p>
 <div class="links"><a href="HallEffect60.pdf">View schematic</a><a download href="HallEffect60-BOM.csv">Download BOM (CSV)</a><a href="https://github.com/alex-xu66/hall-effect-60-keyboard">Project on GitHub</a></div>
 <details><summary>How the circuit works</summary><p>As a key moves, the magnetic field at its DRV5055 sensor changes. The sensor converts that change into a voltage. Nine analog multiplexers let the AT32F405 controller read 68 sensors through a smaller set of shared inputs.</p></details>
@@ -61,4 +79,19 @@ document.querySelector('#board').innerHTML+=html;
 function press(g){if(!g)return;g.classList.add('on');clearTimeout(g.timer);g.timer=setTimeout(()=>g.classList.remove('on'),280)}
 document.querySelector('#board').ownerSVGElement.onpointerdown=e=>press(e.target.closest('.key'));
 window.addEventListener('keydown',e=>{let k=({Escape:'Esc',Backspace:'Back',' ':'Space',Control:'Ctrl',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',CapsLock:'Caps'})[e.key]||e.key;press([...document.querySelectorAll('.key')].find(g=>g.dataset.k.toLowerCase()==k.toLowerCase()))})
+</script><script>
+const connections={all:'Select a trace to see which pins it connects.',power:'Battery J3 pin 2 to switch J1 pins 1 and 2.',light:'Switch J1 pins 3 and 4 to light J2 pin 1.',ground:'Light J2 pin 2 returns to battery J3 pin 1.'}
+for(const button of document.querySelectorAll('[data-net]'))button.onclick=()=>{
+ const net=button.dataset.net
+ for(const b of document.querySelectorAll('[data-net]'))b.setAttribute('aria-pressed',String(b===button))
+ for(const path of document.querySelectorAll('[data-route]'))path.style.opacity=net==='all'||path.dataset.route===net?1:.08
+ document.querySelector('#baja output').textContent=connections[net]
+}
 </script></html>
+
+
+
+
+
+
+
